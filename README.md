@@ -10,12 +10,12 @@ Your space in the browser. A personal workspace with colorful tiles, built with 
 
 | Product | Download | Instructions |
 | --- | --- | --- |
-| **Idam — New Tab** | [Extension 0.6.1 beta](https://github.com/ajmalhassan/idam/releases/download/v0.6.1/idam-new-tab-0.6.1.zip) | [Chrome and Vivaldi setup](docs/INSTALL.md) |
+| **Idam — New Tab** | [Chrome Web Store](https://chromewebstore.google.com/detail/idam-new-tab/ckhgalnhbdjnfdljmafpellcomchemfc) | [Chrome and Vivaldi setup](docs/INSTALL.md) |
 | **Idam for Vivaldi** | [idam.css](https://github.com/ajmalhassan/idam/releases/download/v0.6.1/idam.css) | [Vertical-tab theme setup](vivaldi/README.md) |
 | **Idam Icons — Flat** | [Native Vivaldi theme ZIP](https://github.com/ajmalhassan/idam/releases/download/v0.6.1/idam-icons-flat.zip) | [Icon installation](vivaldi/icons/README.md) |
 | **Idam Icons — Classic** | [Native Vivaldi theme ZIP](https://github.com/ajmalhassan/idam/releases/download/v0.6.1/idam-icons-classic.zip) | [Icon installation](vivaldi/icons/README.md) |
 
-The extension works independently of the browser theme. The icon ZIPs are imported through Vivaldi's Themes settings; the CSS is installed separately. The Chrome Web Store listing is not yet published.
+The extension works independently of the browser theme. The icon ZIPs are imported through Vivaldi's Themes settings; the CSS is installed separately. Install the extension from the Chrome Web Store. Unpacked builds remain available in [GitHub Releases](https://github.com/ajmalhassan/idam/releases) for development and testing.
 
 ![Idam home with example shortcuts, tasks and notes](site/assets/home.png)
 

@@ -4,7 +4,7 @@
 
 A dark new-tab workspace for Chromium browsers, built with [Pane UI](https://github.com/ajmalhassan/pane-ui). Includes daily priorities, editable shortcut tiles, tasks, notes, clock, web search and accent settings. No account or backend.
 
-[Download 0.6.1 beta](https://github.com/ajmalhassan/idam/releases/download/v0.6.1/idam-new-tab-0.6.1.zip) · [Install and update](../docs/INSTALL.md) · [Privacy](../docs/PRIVACY.md) · [Website](https://idam.ajmalhassan.com/)
+[Install from Chrome Web Store](https://chromewebstore.google.com/detail/idam-new-tab/ckhgalnhbdjnfdljmafpellcomchemfc) · [Install and update](../docs/INSTALL.md) · [Privacy](../docs/PRIVACY.md) · [Website](https://idam.ajmalhassan.com/)
 
 ## Using Idam
 

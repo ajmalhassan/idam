@@ -30,7 +30,7 @@ No path or protocol in the DNS target. Do not change the apex domain or other su
 
 ## Store release
 
-The page explicitly says the extension is not yet available on the Chrome Web Store. Once published, replace the coming-soon CTA and installation explanation with the verified store listing URL. Keep the optional Vivaldi CSS theme separate. The privacy policy names GitHub Pages and links its privacy statement.
+Idam is published on the [Chrome Web Store](https://chromewebstore.google.com/detail/idam-new-tab/ckhgalnhbdjnfdljmafpellcomchemfc). Header, hero, installation and privacy-page calls to action link directly to that listing. The optional Vivaldi CSS theme has its own installation link. The privacy policy names GitHub Pages and links its privacy statement.
 
 Release downloads live in GitHub Releases, outside the Pages artifact. Pages deploys only the allowlisted website files. The theme link points to the maintained `vivaldi/` directory.
 

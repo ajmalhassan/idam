@@ -1,8 +1,20 @@
-# Install Idam 0.6.1 beta
+# Install Idam
 
-This beta is loaded manually from a ZIP, not installed from a published store listing. Download `idam-new-tab-0.6.1.zip` from the [GitHub release](https://github.com/ajmalhassan/idam/releases/tag/v0.6.1). No account is required. Use sample data first and read [Privacy](PRIVACY.md): displaying shortcuts can make external favicon requests.
+Install [Idam — New Tab from the Chrome Web Store](https://chromewebstore.google.com/detail/idam-new-tab/ckhgalnhbdjnfdljmafpellcomchemfc) in Chrome or Vivaldi. No account is required by Idam. Read [Privacy](PRIVACY.md): displaying shortcuts can make external favicon requests.
 
-## First installation
+## Install from the store
+
+1. Open the store listing and choose your browser’s install button. Review and confirm the extension permissions.
+2. Open a new tab. If another extension controls the new-tab page, disable it to use Idam. In Vivaldi, choose **Controlled by Extension** under **Settings → Tabs → New Tab Page** if needed.
+3. Complete or skip setup. Choose your familiar places and accent, then start using your workspace. Store updates arrive through your browser.
+
+### Moving from an unpacked installation
+
+Before switching, export a backup from **Personalize → backup & restore** in the unpacked copy. The store installation can have a different extension ID and separate storage. Install the store version, import your backup there, and verify your places, tasks, notes and settings before removing the unpacked copy. Removing an extension clears its local data.
+
+## Install an unpacked build
+
+For development or testing, download `idam-new-tab-0.6.1.zip` from [GitHub Releases](https://github.com/ajmalhassan/idam/releases/tag/v0.6.1), or build from source.
 
 1. Extract `idam-new-tab-0.6.1.zip` into a permanent folder, such as `Documents/Idam-Beta`. The folder you select must directly contain `manifest.json` and `newtab.html`; the manifest version should be `0.6.1`.
 2. **Keep that folder in place.** Do not move or delete it after installation. Loading the ZIP itself, the repository root or the unbuilt `extension/public` folder will not work.
