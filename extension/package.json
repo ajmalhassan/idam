@@ -1,7 +1,7 @@
 {
   "name": "idam-new-tab",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -11,7 +11,8 @@
     "check": "npm run format:check && npm test",
     "package": "node scripts/package.mjs",
     "check:browser": "node scripts/beta-browser-check.mjs",
-    "capture:promo": "node scripts/beta-promo.mjs"
+    "capture:promo": "node scripts/beta-promo.mjs",
+    "check:personalization": "node scripts/personalization-browser-check.mjs && node --test scripts/personalization-regressions.mjs"
   },
   "dependencies": {
     "@pane-ui/react": "file:vendor/pane-ui-react",

@@ -26,7 +26,8 @@ export function Onboarding({
   const nameField = useRef(null);
   const saving = useRef(false);
   const [name, setName] = useState(settings.name || ''),
-    [accent, setAccent] = useState(settings.accent || 'blue');
+    [accent, setAccent] = useState(settings.accent || 'blue'),
+    [accentChanged, setAccentChanged] = useState(false);
   const existing = shortcuts.map((s) => s.id);
   const [selected, setSelected] = useState(
     revisit ? existing : ['mail', 'github', 'calendar', 'figma'],
@@ -51,7 +52,7 @@ export function Onboarding({
     dispatch({ type: 'SAVE' });
     const succeeded = await run(async () => {
       const raw = await store.get();
-      const updates = setupUpdates(raw, { name, accent, selected }, { revisit });
+      const updates = setupUpdates(raw, { name, accent, selected, accentChanged }, { revisit });
       if (Object.keys(updates).length) await store.set(updates);
     }, 'setup');
     saving.current = false;
@@ -163,7 +164,10 @@ export function Onboarding({
                         disabled={busy}
                         aria-label={color}
                         aria-pressed={accent === color}
-                        onClick={() => setAccent(color)}
+                        onClick={() => {
+                          setAccent(color);
+                          setAccentChanged(true);
+                        }}
                       >
                         {accent === color ? (
                           <Icon name="check" />

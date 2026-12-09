@@ -90,7 +90,7 @@ export function Priority({ records, day, run }) {
           {rolledOver && <p role="status">A new day. Save this draft as today's priority.</p>}
           <TextField
             aria-label="Daily priority"
-            placeholder="One thing is enough"
+            placeholder="What matters most today?"
             value={draft}
             maxLength={200}
             onChange={(e) => setDraft(e.target.value)}

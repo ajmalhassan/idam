@@ -11,7 +11,7 @@ import {
 } from './backup.js';
 
 function download(backup, label = 'backup') {
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -113,7 +113,7 @@ export function BackupControls({ onBusy, onPreview }) {
             setPreview(null);
             setConfirmed(false);
             onPreview(false);
-            if (file.size > MAX_BACKUP_BYTES) throw new Error('Choose a backup smaller than 2 MB.');
+            if (file.size > MAX_BACKUP_BYTES) throw new Error('Choose a backup smaller than 4 MB.');
             const imported = parseBackup(await file.text());
             const raw = await store.get();
             if (!active.current) return;

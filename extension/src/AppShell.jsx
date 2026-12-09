@@ -37,6 +37,7 @@ function Workspace({ ws }) {
   const [editing, setEditing] = useState(false),
     [shortcut, setShortcut] = useState(null),
     [settingsOpen, setSettingsOpen] = useState(false),
+    [settingsDraft, setSettingsDraft] = useState(null),
     [noteOpen, setNoteOpen] = useState(false),
     [query, setQuery] = useState('');
   const [setupOpen, setSetupOpen] = useState(false);
@@ -49,14 +50,19 @@ function Workspace({ ws }) {
     settingsRef = useRef(null),
     shortcutFocus = useRef(null),
     searchRef = useRef(null);
-  const openShortcut = (record, event) => {
+  const openShortcut = (record, event, groupId = 'ungrouped') => {
     shortcutFocus.current = event?.currentTarget || addRef.current;
     setShortcut(
       record || {
         id: crypto.randomUUID(),
         title: '',
         url: '',
-        tone: 'blue',
+        tone: 'accent',
+        groupId,
+        iconMode: 'favicon',
+        initials: '',
+        labelMode: 'inherit',
+        _new: true,
         size: 'small',
         order: Math.max(-1, ...ws.shortcuts.map((s) => s.order)) + 1,
         icon: '',
@@ -126,22 +132,43 @@ function Workspace({ ws }) {
       />
     );
   const greeting = greetingFor(now);
+  const presentation = settingsDraft || ws.settings;
+  const closeSettings = () => {
+    setSettingsOpen(false);
+    setSettingsDraft(null);
+  };
   return (
-    <MetroTheme accent={ws.settings.accent}>
+    <MetroTheme accent={presentation.accent} settings={presentation}>
       <div
         className={`workspace home-workspace ${firstArrival ? 'first-arrival' : 'daily-arrival'}`}
       >
         <div className="topline">
           <Brand />
-          <Button
-            ref={settingsRef}
-            className="quiet-button"
-            variant="subtle"
-            onClick={() => setSettingsOpen(true)}
-            disabled={!ws.ready}
-          >
-            Personalize
-          </Button>
+          <div className="home-toolbar">
+            <Button
+              className="quiet-button edit-places"
+              variant="subtle"
+              disabled={!ws.ready}
+              aria-pressed={editing}
+              onClick={() => setEditing(!editing)}
+            >
+              <Icon name={editing ? 'check' : 'edit'} />
+              {editing ? 'Done editing' : 'Edit places'}
+            </Button>
+            <Button
+              ref={settingsRef}
+              className="quiet-button"
+              variant="subtle"
+              onClick={() => {
+                setSettingsDraft({ ...ws.settings });
+                setSettingsOpen(true);
+              }}
+              disabled={!ws.ready}
+            >
+              <Icon name="settings" />
+              Personalize
+            </Button>
+          </div>
         </div>
         {ws.error && (
           <MessageBanner
@@ -157,56 +184,67 @@ function Workspace({ ws }) {
           <p className="loading">Opening your workspace…</p>
         ) : (
           <>
-            <header className="hero home-enter">
-              <div>
-                <p className="eyebrow">
-                  {new Intl.DateTimeFormat(undefined, {
-                    weekday: 'long',
-                    month: 'long',
-                    day: 'numeric',
-                  })
-                    .format(now)
-                    .toUpperCase()}
-                </p>
-                <h1>
-                  {greeting}
-                  {ws.settings.name && `, ${ws.settings.name}`}
-                  <span>.</span>
-                </h1>
-              </div>
-              <div className="clock">
-                <div className="time">
-                  {new Intl.DateTimeFormat(undefined, {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false,
-                  }).format(now)}
+            {(presentation.showGreeting || presentation.showClock) && (
+              <header className="hero home-enter">
+                <div>
+                  {presentation.showGreeting && (
+                    <>
+                      <p className="eyebrow">
+                        {new Intl.DateTimeFormat(undefined, {
+                          weekday: 'long',
+                          month: 'long',
+                          day: 'numeric',
+                        })
+                          .format(now)
+                          .toUpperCase()}
+                      </p>
+                      <h1>
+                        {greeting}
+                        {presentation.name && `, ${presentation.name}`}
+                        <span>.</span>
+                      </h1>
+                    </>
+                  )}
                 </div>
-                <div className="date">make today yours</div>
-              </div>
-            </header>
-            <form className="search home-enter" onSubmit={search} role="search">
-              <Icon name="search" />
-              <TextField
-                ref={searchRef}
-                aria-label="Find a place or search the web"
-                placeholder="Find a place, or search the web"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <Button type="submit" variant="subtle" disabled={!query.trim()}>
-                Search web <Icon name="arrow" />
-              </Button>
-            </form>
+                {presentation.showClock && (
+                  <div className="clock">
+                    <div className="time">
+                      {new Intl.DateTimeFormat(undefined, {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false,
+                      }).format(now)}
+                    </div>
+                    <div className="date">make today yours</div>
+                  </div>
+                )}
+              </header>
+            )}
+            {presentation.showSearch && (
+              <form className="search home-enter" onSubmit={search} role="search">
+                <Icon name="search" />
+                <TextField
+                  ref={searchRef}
+                  aria-label="Find a place or search the web"
+                  placeholder="Find a place, or search the web"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <Button type="submit" variant="subtle" disabled={!query.trim()}>
+                  Search web <Icon name="arrow" />
+                </Button>
+              </form>
+            )}
             <main className="dashboard">
               <div className="places-column">
-                <div className="priority-enter home-enter">
+                <div className="priority-enter home-enter" hidden={!presentation.showPriority}>
                   <Priority records={ws.priorities} day={day} run={ws.run} />
                 </div>
                 <Shortcuts
                   firstArrival={firstArrival}
                   ws={ws}
-                  query={query}
+                  query={presentation.showSearch ? query : ''}
+                  settings={presentation}
                   editing={editing}
                   setEditing={setEditing}
                   openShortcut={openShortcut}
@@ -216,13 +254,13 @@ function Workspace({ ws }) {
               </div>
               <aside
                 className="daily-panel home-enter"
-                hidden={!ws.settings.showTasks && !ws.settings.showNotes}
+                hidden={!presentation.showTasks && !presentation.showNotes}
               >
-                <Tasks ws={ws} hidden={!ws.settings.showTasks} />
+                <Tasks ws={ws} hidden={!presentation.showTasks} />
                 <Notes
                   value={ws.notes}
                   run={ws.run}
-                  hidden={!ws.settings.showNotes}
+                  hidden={!presentation.showNotes}
                   open={noteOpen}
                   setOpen={setNoteOpen}
                 />
@@ -244,16 +282,18 @@ function Workspace({ ws }) {
         record={shortcut}
         onClose={() => setShortcut(null)}
         finalFocusRef={shortcutFocus}
-        run={ws.run}
+        groups={ws.groups}
+        settings={presentation}
       />
       <Settings
         onSetup={() => {
-          setSettingsOpen(false);
+          closeSettings();
           setSetupOpen(true);
         }}
         open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-        settings={ws.settings}
+        onClose={closeSettings}
+        draft={settingsDraft}
+        onDraftChange={setSettingsDraft}
         finalFocusRef={settingsRef}
         run={ws.run}
       />

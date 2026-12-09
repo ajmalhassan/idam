@@ -114,13 +114,32 @@ test('newly selected places carry the chosen accent into home without recoloring
     { [PREFIX + 'shortcut.github']: existing },
     { name: 'Ajmal', accent: 'teal', selected: ['mail', 'github'] },
   );
-  assert.equal(updates[PREFIX + 'shortcut.mail'].tone, 'teal');
+  assert.equal(updates[PREFIX + 'shortcut.mail'].tone, 'accent');
+  assert.equal(updates[PREFIX + 'settings'].accent, 'teal');
   assert.equal(updates[PREFIX + 'shortcut.github'], undefined);
 });
 
-test('every setup accent survives record decoding as a shortcut tone', () => {
+test('new setup tiles follow every selected page accent', () => {
   for (const accent of ['blue', 'violet', 'magenta', 'teal', 'orange', 'green']) {
     const updates = setupUpdates({}, { name: '', accent, selected: ['mail'] });
-    assert.equal(decodeRecords(updates).shortcuts[0].tone, accent);
+    assert.equal(decodeRecords(updates).shortcuts[0].tone, 'accent');
+    assert.equal(decodeRecords(updates).settings.accent, accent);
   }
+});
+
+test('setup revisit clears custom accent only when a preset was explicitly chosen', () => {
+  const raw = { [PREFIX + 'settings']: { name: 'Mira', accent: 'blue', customAccent: '#ff0000' } };
+  const kept = setupUpdates(
+    raw,
+    { name: 'New name', accent: 'blue', selected: [] },
+    { revisit: true },
+  );
+  assert.equal(kept[PREFIX + 'settings'].customAccent, '#ff0000');
+  const changed = setupUpdates(
+    raw,
+    { name: 'Mira', accent: 'green', accentChanged: true, selected: [] },
+    { revisit: true },
+  );
+  assert.equal(changed[PREFIX + 'settings'].customAccent, '');
+  assert.equal(changed[PREFIX + 'settings'].accent, 'green');
 });

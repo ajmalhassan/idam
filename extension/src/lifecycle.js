@@ -22,12 +22,21 @@ export function setupUpdates(raw, draft, { revisit = false } = {}) {
     ...raw[PREFIX + 'settings'],
     name: draft.name,
     accent: draft.accent,
+    ...(draft.accentChanged ? { customAccent: '' } : {}),
   });
   const values = { [PREFIX + 'onboarded']: true, [PREFIX + 'settings']: settings };
   for (const shortcut of DEFAULT_SHORTCUTS) {
     const key = PREFIX + 'shortcut.' + shortcut.id;
     if (draft.selected?.includes(shortcut.id) && !raw[key])
-      values[key] = { ...shortcut, tone: settings.accent, size: 'small' };
+      values[key] = {
+        ...shortcut,
+        tone: 'accent',
+        size: 'small',
+        groupId: 'ungrouped',
+        iconMode: 'favicon',
+        initials: '',
+        labelMode: 'inherit',
+      };
   }
   return values;
 }

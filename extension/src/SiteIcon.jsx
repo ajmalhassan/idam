@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Icon } from './Icon.jsx';
 import { resolveFavicon } from './favicon.js';
 
-export function SiteIcon({ url, title }) {
+export function SiteIcon({ url, title, fallbackIcon }) {
   const [resolved, setResolved] = useState(null);
   useEffect(() => {
     let active = true;
@@ -25,6 +26,8 @@ export function SiteIcon({ url, title }) {
       draggable={false}
       onError={() => setResolved(null)}
     />
+  ) : fallbackIcon ? (
+    <Icon name={fallbackIcon} />
   ) : (
     <span className="site-initial" aria-hidden="true">
       {title.slice(0, 2).toUpperCase()}

@@ -5,10 +5,12 @@ import '../src/app.css';
 import '@pane-ui/react/motion.css';
 import '../src/motion.css';
 import '../src/home.css';
+import '../src/personalization.css';
 import './review.css';
 import { App } from '../src/AppShell.jsx';
 import { Brand } from '../src/Brand.jsx';
 import { store } from './storage.js';
+import { PREFIX, DEFAULT_SHORTCUTS } from '../src/model.js';
 import { setupUpdates } from '../src/lifecycle.js';
 
 function Review() {
@@ -28,6 +30,56 @@ function Review() {
           },
         ),
       );
+    if (returning === 'groups') {
+      const groups = ['Work', 'Everyday', 'Learning'];
+      const extra = [
+        ['YouTube', 'https://youtube.com/', 'music'],
+        ['Maps', 'https://maps.google.com/', 'search'],
+        ['Notion', 'https://notion.so/', 'note'],
+        ['Photos', 'https://photos.google.com/', 'design'],
+        ['Medium', 'https://medium.com/', 'note'],
+        ['Linear', 'https://linear.app/', 'note'],
+        ['MDN', 'https://developer.mozilla.org/', 'code'],
+        ['Wikipedia', 'https://wikipedia.org/', 'note'],
+        ['CSS-Tricks', 'https://css-tricks.com/', 'design'],
+        ['React', 'https://react.dev/', 'code'],
+        ['Are.na', 'https://are.na/', 'folder'],
+        ['Smashing', 'https://smashingmagazine.com/', 'note'],
+      ];
+      const tiles = [
+        ...DEFAULT_SHORTCUTS,
+        ...extra.map(([title, url, icon], i) => ({
+          id: 'demo-' + i,
+          title,
+          url,
+          icon,
+          size: 'small',
+        })),
+      ];
+      await store.set({
+        ...Object.fromEntries(
+          groups.map((name, i) => [
+            PREFIX + 'group.demo-' + i,
+            { id: 'demo-' + i, name, order: i + 1 },
+          ]),
+        ),
+        ...Object.fromEntries(
+          tiles.map((tile, i) => [
+            PREFIX + 'shortcut.' + tile.id,
+            {
+              ...tile,
+              order: i,
+              groupId: 'demo-' + Math.floor(i / 6),
+              tone: 'accent',
+              iconMode: 'favicon',
+              initials: '',
+              labelMode: 'inherit',
+              size: i % 6 === 0 ? 'wide' : 'small',
+            },
+          ]),
+        ),
+      });
+    }
     setMode(returning ? 'home' : 'welcome');
     setRun((value) => value + 1);
     setStarted(true);
@@ -36,11 +88,12 @@ function Review() {
     <>
       <div className="review-bar">
         <a href="./index.html">
-          <Brand /> <span className="review-caption">motion study / 02</span>
+          <Brand /> <span className="review-caption">0.7 / interaction review</span>
         </a>
         <div>
           <button onClick={() => replay()}>Replay welcome</button>
-          <button onClick={() => replay(true)}>Everyday entrance</button>
+          <button onClick={() => replay(true)}>6 places</button>
+          <button onClick={() => replay('groups')}>18 places</button>
         </div>
       </div>
       {started ? (

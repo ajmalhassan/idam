@@ -39,11 +39,16 @@ export function createGuardedStore(backend, { lock } = {}) {
     return exclusive(async () => {
       const raw = await read();
       ensure(raw, expected === undefined ? revision : expected);
-      return operation();
+      return operation(raw);
     });
   };
   return {
     get: read,
+    update: (updater) =>
+      mutate(async (raw) => {
+        const values = updater(raw);
+        if (Object.keys(values).length) await backend.set(values);
+      }),
     set: (values) => mutate(() => backend.set(values)),
     remove: (key) => mutate(() => backend.remove(key)),
     subscribe: (fn) => backend.subscribe(fn),

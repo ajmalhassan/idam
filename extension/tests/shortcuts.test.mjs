@@ -20,6 +20,10 @@ function workspace() {
     set: async (updates) => {
       raw = { ...raw, ...updates };
     },
+    async update(fn) {
+      const values = fn(await this.get());
+      if (Object.keys(values).length) await this.set(values);
+    },
     ids: () => decodeRecords(raw).shortcuts.map((s) => s.id),
   };
 }

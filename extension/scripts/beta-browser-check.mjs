@@ -141,7 +141,7 @@ try {
   await input.press('Enter');
   await page.getByRole('checkbox', { name: 'next task', exact: true }).waitFor();
   pass('Task creation retains typing focus; n does not accidentally open notes');
-  await page.getByRole('button', { name: 'add a shortcut', exact: true }).click();
+  await page.getByRole('button', { name: 'Add place to Ungrouped', exact: true }).click();
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('New place');
   await page.getByRole('textbox', { name: 'Website', exact: true }).fill('example.com');
   await page.evaluate(() => {
@@ -151,7 +151,7 @@ try {
       return window.originalSet(values);
     };
   });
-  await page.getByRole('button', { name: 'Save shortcut', exact: true }).click();
+  await page.getByRole('button', { name: 'Save place', exact: true }).click();
   for (const name of ['Name', 'Website'])
     assert.equal(await page.getByRole('textbox', { name, exact: true }).isDisabled(), true);
   for (const name of ['Tile color', 'Tile size'])
@@ -191,6 +191,7 @@ try {
   pass('Installed page and saved tasks/notes work offline and persist after reload');
   await context.setOffline(false);
   await page.getByRole('button', { name: 'Personalize', exact: true }).click();
+  await page.getByRole('button', { name: 'General', exact: true }).click();
   const downloadEvent = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export backup', exact: true }).click();
   const download = await downloadEvent;
@@ -281,7 +282,7 @@ try {
   });
   await page.reload();
   await page.getByRole('heading', { name: /Mira/ }).waitFor();
-  await page.getByRole('button', { name: 'edit tiles', exact: true }).click();
+  await page.getByRole('button', { name: 'Edit places', exact: true }).click();
   await page
     .getByRole('link', { name: 'Gmail', exact: true })
     .dragTo(page.getByRole('link', { name: 'Music', exact: true }));
@@ -302,10 +303,12 @@ try {
   pass('No horizontal overflow at 320, 800, 1040 and 1280px under light OS preference');
   const colors = await page.locator('.priority').evaluate((el) => ({
     bg: getComputedStyle(el).backgroundColor,
+    accent: getComputedStyle(el).getPropertyValue('--idam-accent').trim(),
     fg: getComputedStyle(el).color,
     root: getComputedStyle(document.documentElement).backgroundColor,
   }));
-  assert.equal(colors.bg, 'rgb(0, 106, 194)');
+  assert.equal(colors.accent, '#006ac2');
+  assert.notEqual(colors.bg, 'rgba(0, 0, 0, 0)');
   assert.equal(colors.root, 'rgb(9, 9, 11)');
   assert.equal(
     await page.evaluate(() => document.getAnimations().some((a) => a.playState === 'running')),
@@ -364,13 +367,14 @@ try {
       )
       .catch(() => {});
     await page.screenshot({ path: join(assets, 'home.png') });
-    await page.getByRole('button', { name: 'edit tiles', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit places', exact: true }).click();
     await page.screenshot({ path: join(assets, 'tiles.png') });
-    await page.getByRole('button', { name: 'done', exact: true }).click();
+    await page.getByRole('button', { name: 'Done editing', exact: true }).click();
     await page.getByRole('button', { name: 'Open notes', exact: true }).click();
     await page.screenshot({ path: join(assets, 'notes.png') });
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Personalize', exact: true }).click();
+    await page.getByRole('button', { name: 'General', exact: true }).click();
     const demo = await page.evaluate(() => chrome.storage.local.get(null));
     const { createBackup } = await import('../src/backup.js');
     await page.locator('input[type=file]').setInputFiles({

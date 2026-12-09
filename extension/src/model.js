@@ -1,4 +1,8 @@
 import { normalizePriority } from './priority.js';
+export const ICONS = ['mail', 'code', 'calendar', 'folder', 'design', 'music', 'note', 'search'];
+export const DEFAULT_GROUP = { id: 'ungrouped', name: 'Ungrouped', order: 0 };
+export const isColor = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+export const validId = (value) => typeof value === 'string' && /^[\w-]{1,100}$/.test(value);
 export const TONES = ['blue', 'teal', 'violet', 'magenta', 'orange', 'green', 'gray'];
 export function safeUrl(value) {
   if (typeof value !== 'string') throw new Error('Enter a website address.');
@@ -24,6 +28,14 @@ export function normalizeRecord(kind, value) {
     !/^[\w-]{1,100}$/.test(value.id)
   )
     return null;
+  if (kind === 'group') {
+    if (typeof value.name !== 'string' || !value.name.trim()) return null;
+    return {
+      id: value.id,
+      name: value.id === 'ungrouped' ? 'Ungrouped' : value.name.trim().slice(0, 36),
+      order: Number.isFinite(value.order) ? value.order : 0,
+    };
+  }
   if (kind === 'task') {
     if (typeof value.text !== 'string' || !value.text.trim()) return null;
     return {
@@ -40,10 +52,21 @@ export function normalizeRecord(kind, value) {
         id: value.id,
         title: value.title.trim().slice(0, 48),
         url: safeUrl(value.url),
-        tone: TONES.includes(value.tone) ? value.tone : 'blue',
+        tone:
+          value.tone === 'accent' || isColor(value.tone) || TONES.includes(value.tone)
+            ? value.tone
+            : 'blue',
         size: value.size === 'wide' ? 'wide' : 'small',
         order: Number.isFinite(value.order) ? value.order : 0,
-        icon: typeof value.icon === 'string' ? value.icon.slice(0, 20) : '',
+        icon: ICONS.includes(value.icon) ? value.icon : '',
+        iconMode: ['favicon', 'icon', 'initials'].includes(value.iconMode)
+          ? value.iconMode
+          : 'favicon',
+        initials: typeof value.initials === 'string' ? value.initials.slice(0, 3) : '',
+        labelMode: ['inherit', 'always', 'hover'].includes(value.labelMode)
+          ? value.labelMode
+          : 'inherit',
+        groupId: validId(value.groupId) ? value.groupId : 'ungrouped',
       };
     } catch {
       return null;
@@ -123,6 +146,14 @@ export function normalizeSettings(value) {
     search: ['duckduckgo', 'google', 'bing'].includes(settings.search)
       ? settings.search
       : 'duckduckgo',
+    customAccent: isColor(settings.customAccent) ? settings.customAccent.toLowerCase() : '',
+    background: isColor(settings.background) ? settings.background.toLowerCase() : '#09090b',
+    density: settings.density === 'compact' ? 'compact' : 'comfortable',
+    showLabels: settings.showLabels !== false,
+    showGreeting: settings.showGreeting !== false,
+    showClock: settings.showClock !== false,
+    showSearch: settings.showSearch !== false,
+    showPriority: settings.showPriority !== false,
     showTasks: settings.showTasks !== false,
     showNotes: settings.showNotes !== false,
   };
@@ -131,21 +162,28 @@ export function decodeRecords(raw) {
   raw = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   const shortcuts = [],
     tasks = [],
-    priorities = [];
+    priorities = [],
+    groups = [];
   for (const [key, value] of Object.entries(raw)) {
-    for (const kind of ['shortcut', 'task'])
+    for (const kind of ['shortcut', 'task', 'group'])
       if (key.startsWith(PREFIX + kind + '.')) {
         const record = normalizeRecord(kind, value);
         if (record && key === PREFIX + kind + '.' + record.id)
-          (kind === 'shortcut' ? shortcuts : tasks).push(record);
+          (kind === 'shortcut' ? shortcuts : kind === 'group' ? groups : tasks).push(record);
       }
     if (key.startsWith(PREFIX + 'priority.')) {
       const record = normalizePriority(value);
       if (record && key === PREFIX + 'priority.' + record.date) priorities.push(record);
     }
   }
+  if (!groups.some((g) => g.id === 'ungrouped')) groups.push({ ...DEFAULT_GROUP });
+  const groupIds = new Set(groups.map((g) => g.id));
   return {
-    shortcuts: ordered(shortcuts),
+    groups: ordered(groups),
+    shortcuts: ordered(shortcuts).map((s) => ({
+      ...s,
+      groupId: groupIds.has(s.groupId) ? s.groupId : 'ungrouped',
+    })),
     tasks: ordered(tasks),
     priorities,
     onboarded: raw[PREFIX + 'onboarded'] === true,

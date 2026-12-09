@@ -10,7 +10,7 @@ npm run check
 npm run build
 ```
 
-The 45 behavioral and build tests cover record validation, safe shortcut URLs, favicon fallback, onboarding, local-time greetings, daily rollover, task editing, tile ordering, backup validation, recovery and stale-tab protection. Formatting is checked before tests. The build verifies manifest icons and fingerprinted bundled assets.
+The behavioral and build tests cover record validation, safe shortcut URLs, favicon fallback, onboarding, local-time greetings, daily rollover, task editing, tile ordering, backup validation, recovery and stale-tab protection, plus group operations, legacy backup upgrades, explicit tile identities and appearance settings. Formatting is checked before tests. The build verifies manifest icons and fingerprinted bundled assets.
 
 ## Browser checks
 
@@ -23,6 +23,8 @@ Optional arguments:
 - `IDAM_BROWSER_EXECUTABLE`: select a compatible installed Chrome executable.
 
 Vivaldi needs separate native checks; this harness does not establish Vivaldi compatibility.
+
+With a built preview served on localhost, run `npm run check:personalization` from `extension/`. Set `IDAM_PREVIEW_URL` to its `newtab.html` URL (the default is `http://127.0.0.1:8791/newtab.html`). These checks use disposable browser contexts and demo data to cover group editing, appearance persistence, canceled drafts and favicon privacy.
 
 ## Recorded coverage for 0.6.1
 

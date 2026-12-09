@@ -11,6 +11,8 @@ No independently reproducible Pane UI defect has been confirmed. The issues belo
 | Entrance motion | Initially visible Transition/TileSequence instances skip entrances; toggle visibility before paint when an entrance is required. |
 | Tile layout | TileSequence adds wrappers. Apply spans and dimensions to those wrappers; override inherited minimum height for compact square tiles. |
 | Task entry | Restore input focus after the save disables/re-enables the field. |
+| Native colour controls | Give native inputs explicit IDs matching Field controlId; only Pane field components consume its context automatically. |
+| Theme scopes | Keep dialog surface/foreground tokens paired when the home canvas has a custom colour. |
 | Shortcut editing | Lock draft fields during a pending save to prevent later edits from being discarded. |
 
 Pane components used include Theme, TileLink, Button, IconButton, Field, TextField, TextArea, Select, Checkbox, Dialog, MessageBanner, Transition, Stagger and TileSequence. Dialog focus containment, Escape and focus restoration were checked in bounded browser testing; full screen-reader coverage remains outstanding.

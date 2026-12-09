@@ -10,11 +10,12 @@ A dark new-tab workspace for Chromium browsers, built with [Pane UI](https://git
 
 - **Setup:** Begin → optional name → familiar places and accent → home. Personalize can reopen setup while preserving existing content. Reduced motion removes movement; returning tabs skip the brand reveal.
 - **Daily priority:** choose one thing for today, complete it, or explicitly carry forward the most recent unfinished priority on a new day.
-- **Places:** add HTTP(S) shortcuts, choose small or wide tiles, and use **edit tiles** to edit or reorder. Drag before/after a tile, or use arrow controls with a keyboard or touch. Clear search before reordering; Escape cancels a drag.
+- **Places:** organize HTTP(S) shortcuts into named groups. Drag within or between groups, use arrow buttons to reorder, or choose a group in the tile editor. Removing a group moves its places to Ungrouped and offers Undo. Clear search before dragging.
+- **Tile identity:** choose the website icon, a bundled icon or up to three initials; choose small/wide size, a fixed colour or the page accent, and whether labels stay visible or appear on hover/focus. Explicit icons and initials skip favicon requests.
 - **Tasks:** check to complete, use the pencil to edit, Enter/checkmark to save and Escape/cross to cancel. Deletion offers Undo in the same tab.
 - **Notes:** open the editor for more room. Changes save after a pause and on blur; check save status before closing. Failed writes offer retry.
 - **Search:** filters saved places. Enter or **Search web** opens the selected provider. Press `/` to focus search and `N` to open notes when not typing in another control.
-- **Personalize:** change accents, module visibility and search provider, revisit setup, or export and restore a backup.
+- **Personalize:** Appearance and Layout offer live colour, spacing, label and module previews. Apply saves; Cancel/Escape discards. General contains your name, search provider, backup/restore and setup revisit. Reset appearance preserves your name, search provider and content.
 
 Workspaces start empty except for the shortcuts chosen during setup. Clock and greetings use local time; morning starts at 05:00, afternoon at 12:00, and evening at 18:00.
 
@@ -28,7 +29,7 @@ Simultaneous changes to the same record use the latest completed save. Abrupt br
 
 ## Website icons and permissions
 
-Permissions are `storage` and `favicon`. No access to all websites is requested. Icons try the saved origin's `/favicon.ico`, Google's favicon service, Favicon.im, then Chromium's local favicon endpoint; initials are the final fallback. Requests have per-source deadlines and use an in-memory cache.
+Permissions are `storage` and `favicon`. No access to all websites is requested. Icons try the saved origin's `/favicon.ico`, Google's favicon service, Favicon.im, then Chromium's local favicon endpoint; a bundled icon (when available) or initials is the final fallback. Choosing an explicit icon or initials skips all favicon requests. Unsaved addresses in the tile editor never initiate lookups. Requests have per-source deadlines and use an in-memory cache.
 
 External lookups omit saved URL paths, queries, fragments and referrers. IP addresses, single-label hosts and common reserved/local suffixes bypass public providers. A private hostname with a public-looking domain can still reach those services. See the full [privacy disclosure](../docs/PRIVACY.md).
 
@@ -47,7 +48,7 @@ Open `http://127.0.0.1:8765/newtab.html`; the unbuilt `public/newtab.html` is on
 
 `npm run package` builds and validates the versioned ZIP. `package.json` owns the release version; the build injects it into the manifest and fingerprints bundled assets. The build includes Idam, Pane UI and bundled dependency license notices.
 
-The separately bundled `/review/index.html` page offers replayable onboarding and home entrances with in-memory data. It cannot reset the normal workspace and is excluded from release ZIPs.
+The separately bundled `/review/index.html` page offers replayable onboarding and home entrances with in-memory data, including 6-place and grouped 18-place home scenarios. It cannot reset the normal workspace and is excluded from release ZIPs.
 
 See [testing](../docs/TESTING.md) for `npm run check:browser`, isolated profiles and coverage limits. `npm run capture:promo` renders current store graphics; `check:browser -- --capture` captures the app using fictional data.
 
@@ -61,3 +62,5 @@ See [testing](../docs/TESTING.md) for `npm run check:browser`, isolated profiles
 - Named components own their respective sections; CSS controls layout and presentation.
 
 The standalone Pane UI package is vendored for reproducible builds. See [provenance](vendor/README.md) and [integration notes](DOGFOODING.md).
+
+Backup format 2 includes groups and appearance controls and supports files up to 4 MB. Existing version 1 backups remain importable with their original 2 MB limit. Export uses compact JSON to keep upgraded backups within the supported size.
