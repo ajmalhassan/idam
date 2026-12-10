@@ -1,18 +1,18 @@
 # Idam — New Tab: privacy disclosure
 
-Draft prepared 2026-10-30 for the 0.6.1 beta. This describes the extension's implementation; it is not a legal certification or a policy for any future website. The publisher must review it against the final package and provide a reachable copy before store submission.
+Updated 2026-12-10 for version 0.7.0. This describes the extension. The published policy also covers the Idam website at https://idam.ajmalhassan.com/privacy.html.
 
 ## Your saved workspace
 
-Idam stores your optional name, accent and display/search settings, shortcut titles and full URLs, tasks and their completion/creation metadata, notes, and dated daily priorities in your browser profile using `chrome.storage.local`. It also keeps internal setup/version markers and one local recovery copy when you restore a backup. A development web preview uses separate `localStorage`.
+Idam stores your optional name, accent, background and display/search settings, named shortcut groups, shortcut titles and full URLs, tile icon/initials, label and color choices, tasks and their completion/creation metadata, notes, and dated daily priorities in your browser profile using `chrome.storage.local`. It also keeps internal setup/version markers and one local recovery copy when you restore a backup. A development web preview uses separate `localStorage`.
 
 There is no Idam account, backend, cloud synchronization, telemetry, advertising or session recording in this version. The extension does not upload your workspace to the developer. It does not request browsing-history, tabs, broad website access or geolocation permissions. It does not read the contents of the websites you visit.
 
-Local storage is not an encrypted vault. Anyone with sufficient access to your device/profile may be able to access it. Keep passwords, secrets and confidential material out of a beta workspace.
+Local storage is not an encrypted vault. Anyone with sufficient access to your device/profile may be able to access it. Keep passwords, secrets and confidential material out of notes and other workspace fields.
 
 ## Requests for shortcut icons
 
-Displaying shortcuts can make network requests automatically, without clicking a shortcut. Idam tries these sources in order until an image loads:
+Shortcuts set to Website icon can make network requests automatically, without clicking a shortcut. Selecting Icon or Initials in a tile’s editor disables favicon lookups for that tile. Unsaved new or changed URLs in the editor do not trigger favicon lookups. Idam tries these sources in order until an image loads:
 
 1. The saved site's origin followed by `/favicon.ico`.
 2. Google's S2 favicon service at `www.google.com`, with the site's scheme and origin in `domain_url`.
@@ -31,7 +31,7 @@ Typing in the search field filters saved places locally. A search is sent to you
 
 ## Backup, restore and deletion
 
-**Export backup** downloads readable, unencrypted JSON with saved settings, full shortcut URLs, tasks, notes and all saved daily priorities. URL paths/query strings and anything sensitive typed into text fields are included. The default filename includes “idam”, backup/recovery type and a timestamp, not your name; treat both the file and any filename you choose as potentially sensitive when sharing. Import reads the chosen file locally and displays its filename for preview; it does not upload it.
+**Export backup** downloads readable, unencrypted JSON with saved settings, shortcut groups and tile appearance choices, full shortcut URLs, tasks, notes and all saved daily priorities. URL paths/query strings and anything sensitive typed into text fields are included. The default filename includes “idam”, backup/recovery type and a timestamp, not your name; treat both the file and any filename you choose as potentially sensitive when sharing. Import reads the chosen file locally and displays its filename for preview; it does not upload it.
 
 Unsaved drafts, favicon image files and nested recovery copies are not exported. Import replaces the saved workspace after preview and acknowledgment, keeping one previous workspace as a local recovery copy. That copy is replaced on the next restore. It is not independent disaster recovery: export a separate copy if you need one.
 

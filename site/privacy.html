@@ -39,14 +39,15 @@
         system, Idam backend, analytics or cloud sync.
       </p>
       <p class="updated">
-        Applies to Idam — New Tab v<span data-version>0.6.1</span> · Updated 30
-        October 2026
+        Applies to Idam — New Tab v<span data-version>0.7.0</span> · Updated 10
+        December 2026
       </p>
       <section aria-labelledby="storage-title">
         <h2 id="storage-title">What is saved</h2>
         <p>
           The installed extension uses Chromium’s local extension storage for
-          your name and settings, shortcuts, daily priorities, tasks and notes.
+          your name and settings, shortcut groups, shortcuts and their appearance,
+          daily priorities, tasks and notes.
           The browser preview uses localStorage instead; preview and installed
           workspaces are separate.
         </p>
@@ -60,8 +61,10 @@
       <section aria-labelledby="network-title">
         <h2 id="network-title">When Idam makes network requests</h2>
         <p>
-          Displaying your shortcuts can automatically make network requests for
-          website icons, even without opening a shortcut. Icon loading tries
+          Shortcuts set to Website icon can automatically make network requests,
+          even without opening a shortcut. Choosing Icon or Initials in a tile’s
+          editor disables these lookups for that tile. Unsaved new or changed
+          URLs in the editor do not trigger lookups. Website icon loading tries
           these sources in order, falling through when an image fails or times
           out:
         </p>
@@ -106,7 +109,8 @@
         <h2 id="backup-title">Backup &amp; restore</h2>
         <p>
           Export creates a readable, unencrypted JSON file on your device. It
-          includes saved settings, shortcuts, tasks, notes and daily priorities.
+          includes saved settings, shortcut groups and tile appearance choices, shortcuts,
+          tasks, notes and daily priorities.
           It excludes unsaved drafts, favicon images and recovery copies. Export
           does not upload the file.
         </p>
